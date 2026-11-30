@@ -82,7 +82,7 @@ spec:
           effect: NoSchedule
       containers:
         - name: app
-          image: harbor.lan.e-dani.com/homelab/shopify-back-in-stock@sha256:63c601a5f01574ef2f2d94c3f4d23e4746ae9a1ff9a1ef7eb8474f6dc9d02bbb
+          image: harbor.lan.e-dani.com/homelab/shopify-back-in-stock@sha256:c199e51431737774b028e23209b4b3e0bd00f8b75d2750bf1d6c7cc3a7718610
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -224,7 +224,7 @@ spec:
           effect: NoSchedule
       containers:
         - name: worker
-          image: harbor.lan.e-dani.com/homelab/shopify-back-in-stock-worker-email@sha256:b51f0117de5d059227996ae7a30622261fa6d7f4874eb792b1282cf9c05bafe6
+          image: harbor.lan.e-dani.com/homelab/shopify-back-in-stock-worker-email@sha256:5cde25c2e84f306b4a749fba8719ac672eeda64303d1e22b789d000137c4bfa0
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -332,7 +332,7 @@ spec:
           effect: NoSchedule
       containers:
         - name: worker
-          image: harbor.lan.e-dani.com/homelab/shopify-back-in-stock-worker-whatsapp@sha256:293b7d32bd97b64c12bd805e6db95fc8f6310f0b3ac6e5bfbafd8db94f554cb2
+          image: harbor.lan.e-dani.com/homelab/shopify-back-in-stock-worker-whatsapp@sha256:25b5cf03bd084fe225c2910176f5c3dca6d54eb7e95bbd126cf963fc5841979c
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
