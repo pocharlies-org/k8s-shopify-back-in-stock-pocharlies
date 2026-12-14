@@ -82,7 +82,7 @@ spec:
           effect: NoSchedule
       containers:
         - name: app
-          image: harbor.lan.e-dani.com/homelab/shopify-back-in-stock@sha256:ee09f442c0dc1fab92df444a6af529232713c8fa318059243645c47887dccd01
+          image: harbor.lan.e-dani.com/homelab/shopify-back-in-stock@sha256:239ad16715505c850d89c840a10f3f250c04e0fd12d7607e50d5d6cd3d646b44
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -147,6 +147,13 @@ spec:
                 secretKeyRef:
                   name: picker-secrets
                   key: PURCHASE_API_TOKEN
+            # SKIRM-877: el ticket de la cuenta del cliente lo genera sii-app
+            # (/sii/internal/orders/:id/ticket.pdf, Bearer SII_TICKET_SECRET de back-in-stock-secrets).
+            # SII_TENANT_SHOP es la clave del tenant en SiiTenantConfig, no la tienda de la sesión.
+            - name: SII_APP_URL
+              value: http://sii-app.skirmshop.svc.cluster.local:80
+            - name: SII_TENANT_SHOP
+              value: skirmshop-spain.myshopify.com
           envFrom:
             - secretRef:
                 name: back-in-stock-secrets
